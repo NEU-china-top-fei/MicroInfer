@@ -125,7 +125,7 @@ def main():
     parser.add_argument(
         "--no-mixed-batch",
         action="store_true",
-        help="use the pre-P4 prefill-first scheduler for A/B",
+        help="use the prefill-first scheduler for comparison",
     )
     parser.add_argument("--output", default=None)
     args = parser.parse_args()

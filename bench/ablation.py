@@ -1,8 +1,7 @@
 """Run one labelled benchmark and append its rows to a CSV ablation log.
 
-This is the P1 safety net: every optimization step gets a label, a fixed
-workload set, and a comparable row. Keep the machine and cold/warm cache mode
-constant across labels.
+Each configuration gets a label and a fixed workload set. Keep the machine
+and cold/warm cache mode constant across labels.
 """
 
 from __future__ import annotations
@@ -71,7 +70,7 @@ def row_from_result(data: dict, label: str, *, timestamp: str | None = None) -> 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
-    parser.add_argument("--label", required=True, help="e.g. p1.1-metadata")
+    parser.add_argument("--label", required=True, help="e.g. eager or decode-compile")
     parser.add_argument(
         "--workloads",
         default="single-short,batch8-short,long-prefill,shared-prefix",

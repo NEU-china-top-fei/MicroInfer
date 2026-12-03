@@ -12,18 +12,18 @@ class EngineConfig:
     max_num_prefill_tokens: int = 512
     max_model_len: int = 4096
     eos_token_id: int | None = None
-    # P1 safety net: keep expensive invariant checks on for tests/debugging.
+    # Enable invariant checks for tests and debugging.
     debug_mode: bool = False
-    # P1.5 experiment switch; decode-only torch.compile.
+    # Compile the decode forward.
     use_compile: bool = False
-    # P2: capture decode buckets with CUDA Graph (eager capture; no compile).
+    # Capture decode buckets with CUDA Graph.
     use_cuda_graph: bool = False
     # Compile RMSNorm/SwiGLU/RoPE individually; compatible with CUDA Graph.
     compile_ops: bool = False
-    # P4: fill the token budget with waiting prefill after running decode.
-    # Disable for the pre-P4 prefill-first A/B baseline.
+    # Fill the remaining token budget with prefill after scheduling decode.
+    # Disable to select the prefill-first policy.
     mixed_batch: bool = True
-    # P5: n-gram prompt-lookup speculative decoding for greedy requests.
+    # Enable speculative decoding for greedy requests.
     use_speculative: bool = False
     speculative_max_drafts: int = 8
     speculative_ngram: int = 3
